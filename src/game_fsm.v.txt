@@ -1,0 +1,49 @@
+module game_fsm(
+
+    input wire clk,
+    input wire reset,
+    input wire collision,
+
+    output reg game_over
+
+);
+
+reg [1:0] state;
+
+parameter IDLE = 2'b00;
+parameter RUNNING = 2'b01;
+parameter GAME_OVER = 2'b10;
+
+always @(posedge clk)
+begin
+
+    if(reset)
+    begin
+        state <= IDLE;
+        game_over <= 0;
+    end
+
+    else
+    begin
+
+        case(state)
+
+            IDLE:
+                state <= RUNNING;
+
+            RUNNING:
+            begin
+                if(collision)
+                    state <= GAME_OVER;
+            end
+
+            GAME_OVER:
+                game_over <= 1;
+
+        endcase
+
+    end
+
+end
+
+endmodule

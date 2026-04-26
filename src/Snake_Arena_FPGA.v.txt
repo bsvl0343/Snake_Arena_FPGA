@@ -1,0 +1,10 @@
+module Snake_Arena_FPGA (
+    input wire CLOCK_50,
+    input wire [3:0] KEY,
+    input wire [9:0] SW,
+    output wire [9:0] LEDR
+);
+
+assign LEDR = SW;
+
+endmodule

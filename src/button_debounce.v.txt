@@ -1,0 +1,35 @@
+module button_debounce(
+
+    input wire clk,
+    input wire button_in,
+
+    output reg button_out
+
+);
+
+reg [15:0] counter;
+
+always @(posedge clk)
+begin
+
+    if(button_in)
+    begin
+
+        counter <= counter + 1;
+
+        if(counter == 16'hffff)
+            button_out <= 1;
+
+    end
+
+    else
+    begin
+
+        counter <= 0;
+        button_out <= 0;
+
+    end
+
+end
+
+endmodule
